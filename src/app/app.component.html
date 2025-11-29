@@ -1,0 +1,29 @@
+<div class="container center">
+  <h1 class="center title">My TODO App</h1>
+  <div class="flow-right controls">
+    <span>Item count: <span id="item-count">{{ itemCount }}</span></span>
+    <span>Unchecked count: <span id="unchecked-count">{{ uncheckedCount }}</span></span>
+  </div>
+  <div class="input-container">
+    <input 
+      type="text" 
+      [(ngModel)]="newTodoText"
+      (keypress)="onKeyPress($event)"
+      placeholder="Enter new TODO..." 
+      class="todo-input">
+    <button class="button" (click)="addTodo()">Add TODO</button>
+  </div>
+  <ul id="todo-list" class="todo-list">
+    <li *ngFor="let todo of todos" class="todo-container">
+      <input 
+        type="checkbox" 
+        class="todo-checkbox"
+        [checked]="todo.completed"
+        (change)="toggleTodo(todo.id)">
+      <span class="todo-text" [class.completed]="todo.completed">
+        {{ todo.text }}
+      </span>
+      <button class="todo-delete" (click)="deleteTodo(todo.id)">Delete</button>
+    </li>
+  </ul>
+</div>
